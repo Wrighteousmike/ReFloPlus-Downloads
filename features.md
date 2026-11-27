@@ -16,12 +16,16 @@ ReFlo+ is built for people who run sound for a living or for fun and want more t
 - **Gain reduction on the faders:** see the compressor (or limiter) working on every strip.
 - **Full channel EQ:** drag the EQ on a graph, with shelving on the outer bands, plus copy and paste between channels.
 - **Output tools:** 9-band graphic EQ or parametric EQ, limiter, delay and a delay calculator.
-- **Scenes:** the mixer's 15 snapshots plus a local library, 50 in all, with export and import.
+- **Scenes:** the mixer's 15 snapshots plus a local library, 50 in all, with export and import. The Scene changer locks the screen while a scene loads.
+- **Channel presets:** a library of 30, with Load, Update, Rename, Share and Delete, shared as named `.rfp` files.
+- **Live spectrum:** a real-time spectrum on the channel EQ and the Output pages, from the Flow 8 USB or the microphone.
+- **Channel linking:** link 1+2 or 3+4 into a stereo pair.
 - **Stage-ready:** Night (red) and Bright themes, Fine mode and Lock.
 
 ## Mix page
 
 - Faders, mute and solo for every channel and the main mix, with live level meters (including the FX 1 and FX 2 returns). Tap the dB number under a fader to type an exact level.
+- **Balance line (2.1.0):** a small line under each channel name shows where its balance sits. It is display only; set the balance on the Channel page.
 - The tabs at the top choose which mix the faders control: Main, Mon 1, Mon 2, FX 1 and FX 2.
 - **Sends matrix:** one grid showing every channel against every mix. Drag a cell sideways to change a send, and use the chip on an FX row to switch that route on or off.
 - **FX return meters (2.0.9):** FX 1 and FX 2 show a level meter on the Mix page when you select them, on the FX page, and on the Custom page master faders.
@@ -34,10 +38,15 @@ ReFlo+ is built for people who run sound for a living or for fun and want more t
 
 ## Channel page
 
-- Preamp gain, compressor, balance, polarity flip, 48V (inputs 1 and 2) and low cut for each input.
+- Preamp gain, compressor, balance, polarity flip, 48V (inputs 1 and 2) and low cut for each input. The Headamp card and each EQ band card fold down to a one-line summary, with Show where Hide was.
+- **Channel linking (2.1.0):** the Link button in the Headamp card (channels 1 to 4) links 1+2 or 3+4 as a stereo pair. The second fader goes, the strip shows stereo meters, and gain, 48V, polarity, compressor, low cut, EQ, levels and mute you change on either channel are copied to the other. Links are saved with local scenes.
 - A graphical four-band parametric EQ you drag with your finger: sideways for frequency, up and down for gain, pinch for width (Q). Expand it to full screen.
 - The lowest and highest bands become shelving filters when their Q is set to 0, as on the mixer.
-- Copy, Paste and Flat on the whole channel EQ, so you can copy one channel's EQ to another.
+- Each EQ band has its own on/off switch. A band that is switched off flattens its curve and leaves a dotted ghost of its old setting, so you can see what switching it back on will do. This also works on the output parametric EQ (2.1.0).
+- Low and High bands can be set to Bell or Shelf.
+- Copy, Paste and Flat on the whole channel EQ. Copy lets you tick what to copy, and you can paste it onto as many channels as you like.
+- **Channel presets (2.1.0):** save a channel's settings (Headamp, low cut, EQ, balance, polarity) as a preset. The library holds 30, and the built-in starting points are part of it, so you can update, rename or delete them too; Restore starting points brings them back. Loading a preset names the channel after it and shows an Undo load button. Share sends a preset as a file named after it, such as `Male vocal.rfp`, for email or WhatsApp; Export all sends the whole library and Import brings presets in on another device.
+- **Live spectrum (2.1.0):** each EQ window has an RTA button for a real-time spectrum behind the curve. Choose Flow 8 USB or the microphone under Setup, Input; the microphone is also the fallback if the Flow 8 is not found. A Display offset raises the drawn spectrum by up to 20 dB.
 
 ## Output page
 
@@ -46,6 +55,7 @@ ReFlo+ is built for people who run sound for a living or for fun and want more t
 - Limiter and delay, locked by default so they can't be nudged by accident.
 - **Delay calculator:** enter the extra distance to a speaker (metres or feet) and the air temperature, and ReFlo+ works out the delay to set.
 - Main balance, a -10 dBV pad, and pre- or post-fader taps with stereo link on the monitors.
+- **Live spectrum for ringing out (2.1.0):** Main has a MIC button that switches the spectrum to the microphone and back to the Flow 8 USB. The monitors get no signal over USB, so switching a monitor's spectrum on warns you and uses the microphone.
 
 ## FX page
 
@@ -65,7 +75,7 @@ A blank page that you build yourself. Tap Edit, then Add, and put on exactly the
 - **Mute groups:** the groups you have set up.
 - **Fade:** fade a channel or output out and back in over a set time, such as walk-on music.
 - **Mute all** and **Clear solo:** one-press safety buttons.
-- **Scene changer:** previous and next snapshot on the mixer.
+- **Scene changer:** previous and next scene, from the mixer or from your local scenes. While it loads, a box names the scene ("Loading scene") and shows progress, and the screen is locked until it is in. For local scenes, Switch custom and Switch mute groups also load the Custom page and mute groups from the scene, and two small lights (custom, orange; mute groups, red) show which are on (2.1.0).
 - **Text label:** a heading or note, such as a song name.
 - **Analogue channel strip (2.0.8):** one input as a console strip, with big EQ knobs, gain, low cut, compressor, pan, a fader and a segmented level meter. It scales to the size of the widget. Hold the bar at the bottom to open that channel's EQ.
 - **Macro knob (2.0.8, experimental):** one slider that moves up to four controls, each along a curve you draw.
@@ -86,14 +96,14 @@ The mixer sends level meters for the inputs and for **one or more outputs**, but
 - The mixer's 15 snapshot slots plus a local library on your device, 50 scenes in all.
 - Load, save over a slot, rename, or copy a snapshot into the local library.
 - Choose what each snapshot saves and recalls: inputs, FX, main, monitors and routing.
-- Local scenes also store your mute groups and your Custom page layout.
+- Local scenes also store your mute groups, channel links and Custom page layout.
 - Swap a mixer slot with a local scene. Export and import your library as a file.
 
 ## Setup and display
 
 - Routing and monitoring switches for USB audio, headphones, monitors, output pads and the foot switch.
 - **Follow Mixer:** pressing the mixer's Main, Mon 1, Mon 2, FX 1 or FX 2 button opens that screen in the app, and it can work the other way too.
-- Themes: Standard, **Night** (red only, to keep your night vision on a dark stage) and **Bright** (for direct sunlight).
+- Themes: Standard, **Night** (red only, to keep your night vision on a dark stage) and **Bright** (for direct sunlight), plus a **Custom** theme: pick seven colours, the rest of the palette follows, and you can share your colours as a short code (2.1.0).
 - Keep the screen on while the app is open, an adjustable display size, optional button animation and haptics.
 - Interface in English, German, Spanish, French, Italian and Ukrainian.
 - Rename the mixer from the app.
